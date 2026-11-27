@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { seededRng } from '../src/core/rng';
+import { PITCH } from '../src/game/match/constants';
 import { PenaltyEngine, TOTAL_SHOTS } from '../src/game/penalty/PenaltyEngine';
 
 function run(game: PenaltyEngine, seconds: number, each?: () => void): void {
@@ -29,6 +30,22 @@ describe('PenaltyEngine', () => {
     run(game, 0.8);
     expect(game.lastResult).toBe('miss');
     expect(game.goals).toBe(0);
+  });
+
+  it('goldan keyin to‘p to‘r ichida qoladi', () => {
+    let checked = 0;
+    for (let seed = 1; seed <= 40; seed++) {
+      const game = new PenaltyEngine('easy', seededRng(seed));
+      game.setAim(seed % 2 ? 3.4 : -3.4, 2.2);
+      game.shoot(0.8);
+      run(game, 1.6, () => {
+        if (game.lastResult !== 'goal' || game.ball.pos.z >= 0) return;
+        expect(Math.abs(game.ball.pos.x)).toBeLessThan(PITCH.goalHalfWidth);
+        expect(game.ball.pos.y).toBeLessThan(PITCH.goalHeight);
+        checked++;
+      });
+    }
+    expect(checked).toBeGreaterThan(0);
   });
 
   it('10 zarbadan keyin o‘yin tugaydi', () => {

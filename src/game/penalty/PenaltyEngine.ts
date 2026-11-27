@@ -217,6 +217,19 @@ export class PenaltyEngine {
       vel.z = Math.abs(vel.z) * 0.08;
       vel.x *= 0.3;
     }
+    // Yon to'r va tom ham to'pni ushlab qoladi.
+    if (this.lastResult === 'goal' && pos.z < 0) {
+      const side = PITCH.goalHalfWidth - BALL.radius;
+      const roof = PITCH.goalHeight - BALL.radius;
+      if (Math.abs(pos.x) > side) {
+        pos.x = Math.sign(pos.x) * side;
+        vel.x *= -0.15;
+      }
+      if (pos.y > roof) {
+        pos.y = roof;
+        vel.y = Math.min(0, vel.y);
+      }
+    }
   }
 
   private resolve(cross: Vec3): void {

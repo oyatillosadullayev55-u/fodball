@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500" role="img" aria-labelledby="title desc">
+  <title id="title">Fodball 3D arxitekturasi</title>
+  <desc id="desc">ui qatlami render, input, audio, state va game'ni ishlatadi. render game holatini o'qiydi, game ui'ga hodisa yuboradi. game va state core'ga tayanadi.</desc>
+  <defs>
+    <marker id="solid" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#8fa6d8"/>
+    </marker>
+    <marker id="dashed" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0 0 L10 5 L0 10 Z" fill="#c8ff4d"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Arial, sans-serif; text-anchor: middle; }
+    .box { fill: #0f1b36; stroke-width: 2.5; }
+    .name { font-size: 24px; font-weight: 800; fill: #f5f8ff; }
+    .info { font-size: 15px; fill: #a9b8dc; }
+    .line { fill: none; stroke: #8fa6d8; stroke-width: 2; marker-end: url(#solid); }
+    .event { fill: none; stroke: #c8ff4d; stroke-width: 2; stroke-dasharray: 7 6; marker-end: url(#dashed); }
+    .note { font-size: 14px; font-weight: 700; fill: #c8ff4d; }
+  </style>
+
+  <rect x="1" y="1" width="1198" height="498" rx="22" fill="#050a16" stroke="#26407c" stroke-width="2"/>
+
+  <!-- Bog'liqliklar -->
+  <path class="line" d="M440 80 C260 80 150 110 150 188"/>
+  <path class="line" d="M500 120 C480 150 450 150 450 188"/>
+  <path class="line" d="M700 120 C720 150 750 150 750 188"/>
+  <path class="line" d="M760 80 C940 80 1050 110 1050 188"/>
+  <path class="line" d="M618 120 V348"/>
+  <path class="event" d="M580 350 V124"/>
+  <path class="event" d="M150 290 C150 370 230 405 328 405"/>
+  <path class="line" d="M672 405 H758"/>
+  <path class="line" d="M1050 290 C1050 330 990 320 960 358"/>
+  <text class="note" x="536" y="328">hodisalar</text>
+  <text class="note" x="236" y="340">holatni o‘qiydi</text>
+
+  <!-- Qatlamlar -->
+  <rect class="box" x="440" y="36" width="320" height="84" rx="16" stroke="#c8ff4d"/>
+  <text class="name" x="600" y="73">ui</text>
+  <text class="info" x="600" y="100">router, ekranlar, komponentlar</text>
+
+  <rect class="box" x="40" y="190" width="220" height="100" rx="16" stroke="#8b5cf6"/>
+  <text class="name" x="150" y="232">render</text>
+  <text class="info" x="150" y="262">Three.js sahnalari</text>
+
+  <rect class="box" x="340" y="190" width="220" height="100" rx="16" stroke="#4d7cff"/>
+  <text class="name" x="450" y="232">input</text>
+  <text class="info" x="450" y="262">klaviatura, joystick</text>
+
+  <rect class="box" x="640" y="190" width="220" height="100" rx="16" stroke="#ffc542"/>
+  <text class="name" x="750" y="232">audio</text>
+  <text class="info" x="750" y="262">WebAudio ovozlari</text>
+
+  <rect class="box" x="940" y="190" width="220" height="100" rx="16" stroke="#ff4d5e"/>
+  <text class="name" x="1050" y="232">state</text>
+  <text class="info" x="1050" y="262">GameState, saqlov</text>
+
+  <rect x="330" y="350" width="340" height="110" rx="18" fill="#17300f" stroke="#c8ff4d" stroke-width="3"/>
+  <text class="name" x="500" y="394">game</text>
+  <text class="info" x="500" y="422">MatchEngine · PenaltyEngine</text>
+  <text class="note" x="500" y="446">DOM va Three.js’siz</text>
+
+  <rect class="box" x="760" y="360" width="280" height="90" rx="16" stroke="#7f8fb5"/>
+  <text class="name" x="900" y="399">core</text>
+  <text class="info" x="900" y="427">matematika, RNG, o‘yin sikli</text>
+</svg>

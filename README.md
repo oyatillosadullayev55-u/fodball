@@ -172,17 +172,9 @@ npm run dev        # http://localhost:5173
 O‘yin qoidalari grafikadan to‘liq ajratilgan: dvigatel DOM va Three.js haqida hech narsa bilmaydi,
 shuning uchun u brauzersiz testlanadi.
 
-```mermaid
-flowchart LR
-    UI["🖥 ui<br/>router va ekranlar"] --> Render["🎨 render<br/>Three.js sahnalari"]
-    UI --> Input["🕹 input<br/>klaviatura, joystick, gamepad"]
-    UI --> Audio["🔊 audio<br/>WebAudio"]
-    UI --> State["💾 state<br/>GameState va localStorage"]
-    UI --> Game["⚙️ game<br/>MatchEngine, PenaltyEngine"]
-    Render -. "holatni o‘qiydi" .-> Game
-    Game -. "hodisalar" .-> UI
-    Game --> Core["🧩 core<br/>matematika, RNG, sikl"]
-```
+<div align="center">
+  <img src="docs/architecture.svg" alt="Arxitektura: ui → render, input, audio, state va game; game va state → core" width="100%">
+</div>
 
 | Qaror | Nega |
 | :--- | :--- |

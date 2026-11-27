@@ -2,6 +2,9 @@
 
 Flutter'dagi Fodball o'yinining brauzer uchun qayta yozilgan varianti: **TypeScript + Three.js + Vite**.
 
+▶️ **O'ynash:** <https://oyatillosadullayev55-u.github.io/fodball/>
+· Asl Flutter versiyasi [`flutter` branch'ida](https://github.com/oyatillosadullayev55-u/fodball/tree/flutter).
+
 ## Ishga tushirish
 
 Node.js 22+ kerak.
@@ -67,7 +70,7 @@ Fizika 1/120 s qadam bilan yuradi, shuning uchun o'yin tezligi FPS'ga bog'liq em
 
 ## Saytga joylash (GitHub Pages)
 
-Jonli sayt: <https://oyatillosadullayev55-u.github.io/fodball-web/>
+Jonli sayt: <https://oyatillosadullayev55-u.github.io/fodball/>
 
 ```bash
 npm run deploy

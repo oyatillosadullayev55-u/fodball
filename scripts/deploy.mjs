@@ -28,7 +28,8 @@ const env = { ...process.env, GIT_INDEX_FILE: join(temp, 'index') };
 const git = (...args) => execFileSync('git', args, { cwd: root, env, encoding: 'utf8' }).trim();
 
 try {
-  git(`--work-tree=${dist}`, 'add', '--all', '--force');
+  // autocrlf o'chiq: fayllar build'dan qanday chiqsa, shunday yuklanadi.
+  git('-c', 'core.autocrlf=false', `--work-tree=${dist}`, 'add', '--all', '--force');
   const tree = git('write-tree');
 
   let parent = null;

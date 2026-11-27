@@ -15,7 +15,7 @@
 .scoreboard__clock { margin-left: 4px; padding: 3px 8px; border-radius: 6px; background: rgb(255 77 94 / 0.2); color: #ff8a95; font-variant-numeric: tabular-nums; }
 .possession { width: 220px; height: 4px; border-radius: 99px; background: var(--red); overflow: hidden; }
 .possession > span { display: block; height: 100%; background: var(--text); }
-.hud small { font-size: 0.68rem; text-shadow: 0 1px 4px #000; }
+.hud small { padding: 2px 9px; border-radius: 99px; background: rgb(2 5 12 / 0.7); font-size: 0.68rem; }
 
 .game__pause, .game__back { position: absolute; top: max(10px, env(safe-area-inset-top)); z-index: 6; }
 .game__pause { right: 12px; }
@@ -29,6 +29,7 @@
 .banner { position: absolute; top: 24%; left: 0; right: 0; z-index: 4; display: flex; flex-direction: column; align-items: center; pointer-events: none; text-shadow: 0 3px 18px rgb(0 0 0 / 0.9); }
 .banner strong { font-size: clamp(2rem, 6vw, 3.4rem); font-weight: 900; font-style: italic; letter-spacing: 2px; animation: slam 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
 .banner span { font-weight: 800; }
+.banner--goal { top: 13%; }
 .banner--goal strong { font-size: clamp(3.4rem, 12vw, 7rem); color: var(--lime); }
 .banner--away strong { color: var(--red); }
 @keyframes slam { from { opacity: 0; transform: scale(2.1); } }

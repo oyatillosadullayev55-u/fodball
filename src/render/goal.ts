@@ -14,13 +14,18 @@ export interface GoalModel {
  */
 export function createGoal(): GoalModel {
   const group = new THREE.Group();
-  const white = new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#555555' });
+  const white = new THREE.MeshStandardMaterial({
+    color: '#ffffff',
+    emissive: '#6a6a6a',
+    roughness: 0.3,
+    metalness: 0.2,
+  });
   const radius = BALL.postRadius * 0.65;
   const { goalHalfWidth: hw, goalHeight: h, goalDepth: depth } = PITCH;
 
   const bar = (a: THREE.Vector3, b: THREE.Vector3, r = radius) => {
     const direction = b.clone().sub(a);
-    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, direction.length(), 10), white);
+    const mesh = new THREE.Mesh(new THREE.CylinderGeometry(r, r, direction.length(), 16), white);
     mesh.position.copy(a).addScaledVector(direction, 0.5);
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
     mesh.castShadow = true;
@@ -63,7 +68,7 @@ export function createGoal(): GoalModel {
   geometry.setAttribute('position', new THREE.Float32BufferAttribute(points, 3));
   const net = new THREE.LineSegments(
     geometry,
-    new THREE.LineBasicMaterial({ color: '#dbe6ff', transparent: true, opacity: 0.45 }),
+    new THREE.LineBasicMaterial({ color: '#eef3ff', transparent: true, opacity: 0.55 }),
   );
   group.add(net);
 
